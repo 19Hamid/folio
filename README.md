@@ -41,7 +41,7 @@ On a phone, tap a note to open the editor. The back arrow returns to the list.
 
 ## Development Process
 
-I used ChatGPT and Codex for implementation, debugging, tests and documentation. The prompts below are paraphrased from the development conversation.
+I used ChatGPT and Codex for implementation, debugging, tests and documentation.
 
 ### 1. Recovering drafts after a failed save
 
