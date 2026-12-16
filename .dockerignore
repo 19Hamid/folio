@@ -1,0 +1,9 @@
+node_modules
+dist
+.env*
+*.db*
+.vercel
+test-results
+.git
+.smoke.json
+backend/sanitize.cjs

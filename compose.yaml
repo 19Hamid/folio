@@ -1,0 +1,9 @@
+services:
+  folio:
+    build: .
+    ports:
+      - "3000:3000"
+    volumes:
+      - notes:/data
+volumes:
+  notes:

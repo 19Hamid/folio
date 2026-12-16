@@ -1,0 +1,5 @@
+all-MiniLM-L6-v2, Apache License 2.0
+Original model https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2
+ONNX conversion https://huggingface.co/Xenova/all-MiniLM-L6-v2
+The quantized ONNX file is renamed to model.onnx. Tokenizer files are unmodified.
+Inference runtime from Microsoft ONNX Runtime Web, MIT. See ORT-LICENSE.txt.

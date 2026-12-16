@@ -1,0 +1,27 @@
+name: Validate Folio
+on: [push, pull_request]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e
+      - run: docker compose up --build -d
+      - name: Verify the container and its persistent volume
+        run: |
+          base=http://127.0.0.1:3000
+          curl -fsS --retry 10 --retry-connrefused "$base" -o /dev/null
+          node tests/smoke.js "$base"
+          docker compose up -d --force-recreate
+          curl -fsS --retry 10 --retry-connrefused "$base" -o /dev/null
+          node tests/smoke.js "$base" .smoke.json
+      - if: always()
+        run: docker compose down -v
